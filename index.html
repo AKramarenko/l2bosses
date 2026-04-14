@@ -3,403 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ice Queen Freya — Drop Table</title>
+<title>L2 Bosses — Drop Tables</title>
 <style>
-:root {
-    --bg: #0a0a12;
-    --surface: rgba(15,15,25,0.85);
-    --border: rgba(201,184,122,0.25);
-    --border-bright: rgba(201,184,122,0.45);
-    --gold: #e8d9a0;
-    --gold-dim: #b8a060;
-    --text: #c9b87a;
-    --text-dim: #6a6a5a;
-    --green: #4ecca3;
-    --blue: #64b5f6;
-    --red: #e94560;
-}
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
-    background: var(--bg);
-    color: var(--text);
+    background: #0a0a12;
+    color: #c9b87a;
     font-family: 'Segoe UI', Tahoma, sans-serif;
-    font-size: 15px;
     min-height: 100vh;
     background-image:
         radial-gradient(ellipse at 50% 0%, rgba(40,30,10,0.5) 0%, transparent 60%),
         repeating-linear-gradient(0deg, transparent, transparent 50px, rgba(201,184,122,0.02) 50px, rgba(201,184,122,0.02) 51px);
 }
-.container { max-width: 1100px; margin: 0 auto; padding: 20px; }
-
+.container { max-width: 700px; margin: 0 auto; padding: 40px 20px; }
 h1 {
-    text-align: center; font-size: 28px; margin: 20px 0 6px;
-    color: var(--gold);
+    text-align: center; font-size: 28px; margin-bottom: 8px;
+    color: #e8d9a0;
     text-shadow: 0 0 20px rgba(201,184,122,0.4), 0 2px 4px rgba(0,0,0,0.8);
     letter-spacing: 2px;
 }
 .subtitle {
-    text-align: center; color: var(--text-dim); font-size: 14px;
-    margin-bottom: 25px; padding-bottom: 15px;
-    border-bottom: 1px solid var(--border);
+    text-align: center; color: #6a6a5a; font-size: 14px;
+    margin-bottom: 40px; padding-bottom: 15px;
+    border-bottom: 1px solid rgba(201,184,122,0.15);
 }
-
-/* Summary bar */
-.summary-bar {
-    display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
-    margin-bottom: 24px;
-}
-.summary-chip {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 8px 16px;
-    font-size: 13px;
-    color: var(--gold-dim);
-}
-.summary-chip strong { color: var(--gold); }
-
-/* Group panels */
-.group-panel {
-    border: 1px solid var(--border);
-    background: var(--surface);
-    margin-bottom: 20px;
+.boss-list { display: flex; flex-direction: column; gap: 16px; }
+.boss-card {
+    display: block;
+    border: 1px solid rgba(201,184,122,0.25);
+    background: rgba(15,15,25,0.85);
+    padding: 20px 24px;
+    text-decoration: none;
+    color: #c9b87a;
     box-shadow: inset 0 0 30px rgba(0,0,0,0.5), 0 0 15px rgba(0,0,0,0.5);
+    transition: border-color 0.2s, background 0.2s;
 }
-.group-header {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 14px 18px;
-    cursor: pointer;
-    user-select: none;
-    border-bottom: 1px solid var(--border);
-    transition: background 0.2s;
-}
-.group-header:hover { background: rgba(201,184,122,0.05); }
-.group-header h2 {
-    font-size: 16px; color: var(--gold);
-    text-shadow: 0 0 10px rgba(201,184,122,0.3);
-    display: flex; align-items: center; gap: 10px;
-}
-.group-chance {
-    font-size: 13px; color: var(--green); font-weight: 600;
-    white-space: nowrap;
-}
-.group-arrow {
-    color: var(--text-dim); font-size: 12px;
-    transition: transform 0.3s;
-    margin-left: 12px;
-}
-.group-panel.collapsed .group-arrow { transform: rotate(-90deg); }
-.group-panel.collapsed .group-body { display: none; }
-
-.group-body { padding: 0; }
-
-/* Table */
-.table-scroll { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; }
-th {
-    text-align: left; padding: 8px 12px;
-    border-bottom: 1px solid var(--border-bright);
-    color: var(--gold); font-size: 12px; font-weight: 600;
-    text-transform: uppercase; letter-spacing: 0.5px;
+.boss-card:hover {
+    border-color: rgba(201,184,122,0.5);
     background: rgba(201,184,122,0.05);
-    white-space: nowrap;
 }
-td {
-    padding: 7px 12px;
-    border-bottom: 1px solid rgba(201,184,122,0.06);
-    font-size: 14px;
-    vertical-align: middle;
+.boss-card h2 {
+    font-size: 18px; color: #e8d9a0; margin-bottom: 4px;
+    text-shadow: 0 0 10px rgba(201,184,122,0.3);
 }
-tr:hover td { background: rgba(201,184,122,0.04); }
-
-.item-icon {
-    width: 32px; height: 32px;
-    vertical-align: middle; margin-right: 8px;
-    image-rendering: pixelated;
-    border: 1px solid rgba(201,184,122,0.15);
-    background: rgba(0,0,0,0.3);
-}
-.item-name { color: var(--gold-dim); }
-.item-price { color: var(--text-dim); font-size: 12px; }
-.col-qty { text-align: center; color: var(--text-dim); white-space: nowrap; }
-.col-chance { text-align: right; white-space: nowrap; }
-.chance-high { color: var(--green); }
-.chance-mid { color: var(--gold); }
-.chance-low { color: var(--red); }
-
-/* Expected value */
-.ev-bar {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 10px 18px;
-    background: rgba(201,184,122,0.04);
-    border-top: 1px solid var(--border);
-    font-size: 13px;
-}
-.ev-bar .label { color: var(--text-dim); }
-.ev-bar .value { color: var(--gold); font-weight: 600; }
-
-/* Footer */
-.footer {
-    text-align: center; color: var(--text-dim); font-size: 12px;
-    margin-top: 30px; padding-top: 15px;
-    border-top: 1px solid var(--border);
-}
-
-/* Responsive */
-@media (max-width: 600px) {
-    .container { padding: 10px; }
-    h1 { font-size: 22px; }
-    td, th { padding: 5px 8px; font-size: 13px; }
-    .item-icon { width: 24px; height: 24px; }
-    .group-header { padding: 10px 12px; }
-    .group-header h2 { font-size: 14px; }
-}
+.boss-card p { font-size: 13px; color: #6a6a5a; }
 </style>
 </head>
 <body>
 <div class="container">
-    <h1>Ice Queen Freya</h1>
-    <p class="subtitle">Таблица дропа &mdash; цены в кк (миллионах адены)</p>
+    <h1>L2 Boss Drop Tables</h1>
+    <p class="subtitle">Таблицы дропа с редактируемыми ценами и расчётом EV</p>
 
-    <div class="summary-bar" id="summaryBar"></div>
-    <div id="groups"></div>
-
-    <div class="footer">L2 Boss Drop Table &mdash; Ice Queen Freya</div>
+    <div class="boss-list">
+        <a class="boss-card" href="freya-hard.html">
+            <h2>Freya (Hard)</h2>
+            <p>S84/S80 оружие, Sealed Elegia, Vesper, свитки, заточки</p>
+        </a>
+        <a class="boss-card" href="freya-normal.html">
+            <h2>Freya (Normal)</h2>
+            <p>Vesper оружие, Sealed Vorpal, свитки, заточки</p>
+        </a>
+    </div>
 </div>
-
-<script>
-const DATA = [
-    {
-        group: "S84 Оружие",
-        chance: "15%",
-        items: [
-            { name: "Eversor Mace", price: 900, qty: "1", chance: 9.1, icon: "68cebacb933af_weapon_expowder_mace_i00.png" },
-            { name: "Contristo Hammer", price: 5000, qty: "1", chance: 9.09, icon: "68cebac28fa27_contristo-hammer.png" },
-            { name: "Lava Saw", price: 2450, qty: "1", chance: 9.09, icon: "68cebadd9d9ad_weapon_lavamond_saw_i00.png" },
-            { name: "Jade Claw", price: 2000, qty: "1", chance: 9.09, icon: "68cebada8dd13_weapon_jademice_claw_i00.png" },
-            { name: "Demitelum", price: 5000, qty: "1", chance: 9.09, icon: "68cebacf09d81_weapon_ghostcleaner_i00.png" },
-            { name: "Sacredium", price: 9000, qty: "1", chance: 9.09, icon: "68cebaecb6e10_weapon_sacredumors_i00.png" },
-            { name: "Cyclic Cane", price: 900, qty: "1", chance: 9.09, icon: "68cebae39abb6_weapon_psyskilt_cane_i00.png" },
-            { name: "Archangel Sword", price: 5000, qty: "1", chance: 9.09, icon: "68cebac5c64f2_weapon_archangel_sword_i00.png" },
-            { name: "Recurve Thorne Bow", price: 9900, qty: "1", chance: 9.09, icon: "68cebae9da154_weapon_recurvethorne_bow_i00.png" },
-            { name: "Eternal Core Sword", price: 10000, qty: "1", chance: 9.09, icon: "68cebad6e1f75_weapon_incessantcore_sword_i00.png" },
-            { name: "Mamba Edge", price: 5400, qty: "1", chance: 9.09, icon: "68cebae0772a2_weapon_mambaedge_i00.png" },
-        ]
-    },
-    {
-        group: "S80 Оружие",
-        chance: "20%",
-        items: [
-            { name: "Vigwik Axe", price: 450, qty: "1", chance: 9.1, icon: "68b49e7072c39_weapon_vigwik_axe_i00.png" },
-            { name: "Devilish Maul", price: 490, qty: "1", chance: 9.09, icon: "68b49e49309d3_weapon_evildeity_maul_i00.png" },
-            { name: "Feather Eye Blade", price: 500, qty: "1", chance: 9.09, icon: "68b49e4d3cd71_weapon_feathereye_blade_i00.png" },
-            { name: "Octo Claw", price: 450, qty: "1", chance: 9.09, icon: "68b49e54be234_weapon_octoclaw_i00.png" },
-            { name: "Doubletop Spear", price: 900, qty: "1", chance: 9.09, icon: "68b49e44683aa_weapon_doubletopa_spear_i00.png" },
-            { name: "Rising Star", price: 300, qty: "1", chance: 9.09, icon: "68b49e40b0585_weapon_cuticle_i00.png" },
-            { name: "Black Visage", price: 169, qty: "1", chance: 9.09, icon: "68b49e3cba58a_weapon_blackvisage_i00.png" },
-            { name: "Veniplant Sword", price: 350, qty: "1", chance: 9.09, icon: "68b49e6bc6517_weapon_veniplant_sword_i00.png" },
-            { name: "Skull Carnium Bow", price: 800, qty: "1", chance: 9.09, icon: "68b49e682d4cf_weapon_skullgrove_bow_i00.png" },
-            { name: "Periel Sword", price: 970, qty: "1", chance: 9.09, icon: "68b49e583e87d_weapon_periwing_sword_i00.png" },
-            { name: "Skull Edge", price: 600, qty: "1", chance: 9.09, icon: "68b49e648414f_weapon_skulledge_i00.png" },
-        ]
-    },
-    {
-        group: "Vesper Оружие",
-        chance: "75%",
-        items: [
-            { name: "Vesper Cutter", price: 185, qty: "1", chance: 9.09, icon: "69983d099c278_weapon_vesper_cutter_i00.png" },
-            { name: "Vesper Slasher", price: 165, qty: "1", chance: 9.09, icon: "69983d8525e98_weapon_vesper_slasher_i00.png" },
-            { name: "Vesper Buster", price: 165, qty: "1", chance: 9.09, icon: "687f39a00f37f_weapon_vesper_burster_i00.png" },
-            { name: "Vesper Shaper", price: 105, qty: "1", chance: 9.09, icon: "69983e37b7b03_weapon_vesper_shaper_i00.png" },
-            { name: "Vesper Fighter", price: 185, qty: "1", chance: 9.09, icon: "69983e84e6ca9_weapon_vesper_fighter_i00.png" },
-            { name: "Vesper Stormer", price: 287, qty: "1", chance: 9.09, icon: "69983f1b3f712_weapon_vesper_stormer_i00.png" },
-            { name: "Vesper Avenger", price: 99, qty: "1", chance: 9.09, icon: "69983f8bc2d89_weapon_vesper_avenger_i00.png" },
-            { name: "Vesper Retributer", price: 300, qty: "1", chance: 9.09, icon: "6998402e9f0f7_weapon_vesper_retributer_i00.png" },
-            { name: "Vesper Caster", price: 99, qty: "1", chance: 9.09, icon: "687f396dad1c5_weapon_vesper_caster_i00.png" },
-            { name: "Vesper Thrower", price: 289, qty: "1", chance: 9.09, icon: "699840a35fd21_weapon_vesper_thrower_i00.png" },
-            { name: "Vesper Singer", price: 140, qty: "1", chance: 9.09, icon: "687f39d3d09cb_weapon_vesper_singer_i00.png" },
-        ]
-    },
-    {
-        group: "Sealed Elegia Аксессуары",
-        chance: "20%",
-        items: [
-            { name: "Sealed Elegia Helmet", price: 649, qty: "1", chance: 9.1, icon: "6872a923609bb_Armor_helmet_i02_0.jpg" },
-            { name: "Sealed Elegia Leather Helmet", price: 780, qty: "1", chance: 9.09, icon: "6872a9c5b7558_Armor_leather_helmet_i02_0.jpg" },
-            { name: "Sealed Elegia Circlet", price: 1300, qty: "1", chance: 9.09, icon: "6872aa70e62c3_Armor_circlet_i02_0.jpg" },
-            { name: "Sealed Elegia Gauntlets", price: 600, qty: "1", chance: 9.09, icon: "685810d232776_Armor_t91_g_i02_0.jpg" },
-            { name: "Sealed Elegia Leather Gloves", price: 700, qty: "1", chance: 9.09, icon: "685810da3bb2e_Armor_t92_g_i02_0.jpg" },
-            { name: "Sealed Elegia Gloves", price: 788, qty: "1", chance: 9.09, icon: "685811170c6bf_Armor_t93_g_i02_0.jpg" },
-            { name: "Sealed Elegia Boots", price: 550, qty: "1", chance: 9.09, icon: "685810d528bac_Armor_t91_b_i02_0.jpg" },
-            { name: "Sealed Elegia Leather Boots", price: 800, qty: "1", chance: 9.09, icon: "685810de85657_Armor_t92_b_i02_0.jpg" },
-            { name: "Sealed Elegia Shoes", price: 555, qty: "1", chance: 9.09, icon: "6858111a06a7c_Armor_t93_b_i02_0.jpg" },
-            { name: "Sealed Elegia Shield", price: 377, qty: "1", chance: 9.09, icon: "68d1160241b9d_heavengate_shield_i00.png" },
-            { name: "Sealed Elegia Sigil", price: 377, qty: "1", chance: 9.09, icon: "68d116056d2a1_weapon_pricklelotus_i00.png" },
-        ]
-    },
-    {
-        group: "Sealed Elegia Броня",
-        chance: "10%",
-        items: [
-            { name: "Sealed Elegia Breastplate", price: 2000, qty: "1", chance: 16.7, icon: "68580c0b4c323_Armor_t91_u_i02_0.jpg" },
-            { name: "Sealed Elegia Leather Breastplate", price: 7700, qty: "1", chance: 16.66, icon: "68580c1258539_Armor_t92_u_i02_0.jpg" },
-            { name: "Sealed Elegia Tunic", price: 9000, qty: "1", chance: 16.66, icon: "68580c43c65cf_Armor_t93_u_i02_0.jpg" },
-            { name: "Sealed Elegia Gaiters", price: 3750, qty: "1", chance: 16.66, icon: "68580c0edd18c_Armor_t91_l_i02_0.jpg" },
-            { name: "Sealed Elegia Leather Leggings", price: 5400, qty: "1", chance: 16.66, icon: "68580c158f707_Armor_t92_l_i02_0.jpg" },
-            { name: "Sealed Elegia Stockings", price: 1350, qty: "1", chance: 16.66, icon: "68580c4750ad1_Armor_t93_l_i02_0.jpg" },
-        ]
-    },
-    {
-        group: "Sealed Elegia Бижутерия",
-        chance: "30%",
-        items: [
-            { name: "Sealed Elegia Ring", price: 70, qty: "1", chance: 33.4, icon: "68d11632028ba_accessary_sealed_verpes_ring_i00.png" },
-            { name: "Sealed Elegia Earring", price: 95, qty: "1", chance: 33.3, icon: "68d1162de41d4_accessary_sealed_verpes_earring_i00.png" },
-            { name: "Sealed Elegia Necklace", price: 82, qty: "1", chance: 33.3, icon: "68d1162a2e355_accessary_sealed_verpes_necklace_i00.png" },
-        ]
-    },
-    {
-        group: "Forgotten Scroll: Will",
-        chance: "50%",
-        items: [
-            { name: "Forgotten Scroll: Archer's Will", price: 110, qty: "1", chance: 33, icon: "6866571549a77_Br_spell_books_sword_i00_0.jpg" },
-            { name: "Forgotten Scroll: Magician's Will", price: 60, qty: "1", chance: 33, icon: "6866571208ee2_Br_spell_books_magic_i00_0.jpg" },
-            { name: "Forgotten Scroll: Fighter's Will", price: 280, qty: "1", chance: 33, icon: "6866571549a77_Br_spell_books_sword_i00_0.jpg" },
-        ]
-    },
-    {
-        group: "Forgotten Scroll: Protection",
-        chance: "30%",
-        items: [
-            { name: "Forgotten Scroll: Protection of Elemental", price: 244, qty: "1", chance: 50, icon: "6877cbfcc5e22_etc_spell_books_element_i00_1.png" },
-            { name: "Forgotten Scroll: Protection of Alignment", price: 230, qty: "1", chance: 50, icon: "6877cbfcc5e22_etc_spell_books_element_i00_1.png" },
-        ]
-    },
-    {
-        group: "Свитки заточки",
-        chance: "100%",
-        items: [
-            { name: "Blessed Scroll: Enchant Weapon (S)", price: 300, qty: "1-2", chance: 10, icon: "mpNuKPZ.png" },
-            { name: "Blessed Scroll: Enchant Armor (S)", price: 42, qty: "2-3", chance: 30, icon: "eCCxbyz.png" },
-            { name: "Scroll: Enchant Weapon (S)", price: 30, qty: "2-3", chance: 20, icon: "" },
-            { name: "Scroll: Enchant Armor (S)", price: 10, qty: "3-5", chance: 40, icon: "" },
-        ]
-    },
-    {
-        group: "Lucky Enchant Stones & Life Stones",
-        chance: "100%",
-        items: [
-            { name: "Lucky Enchant Stone: Weapon (S)", price: 200, qty: "1", chance: 5, icon: "" },
-            { name: "Lucky Enchant Stone: Armor (S)", price: 100, qty: "1", chance: 10, icon: "" },
-            { name: "Life Stone - Lv. 76", price: 1, qty: "5-10", chance: 50, icon: "Etc_mineral_general_i03_0.jpg" },
-            { name: "Mid-grade Life Stone - Lv. 76", price: 1, qty: "3-7", chance: 35, icon: "Etc_mineral_special_i03_0.jpg" },
-        ]
-    },
-    {
-        group: "Гарантированный дроп",
-        chance: "100%",
-        items: [
-            { name: "High-grade Life Stone - Lv. 76", price: 1, qty: "2-5", chance: 100, icon: "LgZeBMQ.jpeg" },
-            { name: "Top-grade Life Stone - Lv. 76", price: 1, qty: "1-3", chance: 100, icon: "uRk31Be.jpeg" },
-            { name: "Life Stone: Accessory - Lv. 76", price: 1, qty: "1-3", chance: 100, icon: "692063839d73a_l2_PsbCMdPFXw.png" },
-            { name: "Giant's Codex", price: 1, qty: "2-3", chance: 100, icon: "nj8IPTS.png" },
-        ]
-    },
-    {
-        group: "Прочее",
-        chance: "",
-        items: [
-            { name: "Forgotten Scroll: Protection of Rune", price: 2000, qty: "1", chance: 10, icon: "6877cbfcc5e22_etc_spell_books_element_i00_1.png" },
-            { name: "Giant's Codex - Mastery", price: 45, qty: "1-2", chance: 70, icon: "QeAMcSU.png" },
-            { name: "Neolithic Crystal (S84)", price: 2850, qty: "1", chance: 15, icon: "6881ff90b092c_l2.bin_15M56JuFlU.png" },
-            { name: "Neolithic Crystal (S80)", price: 178, qty: "1", chance: 30, icon: "6868d83f1e18d_Etc_warding_orb_black_i00_0.jpg" },
-            { name: "Neolithic Crystal (S)", price: 88, qty: "1", chance: 50, icon: "index.php" },
-            { name: "Blessed Freya's Necklace", price: 697, qty: "1", chance: 10, icon: "68b80bbe55413_accessary_queen_of_ice_necklace_i00.png" },
-            { name: "Bottle of Freya's Soul", price: 1, qty: "1", chance: 50, icon: "68d112752d0e9_l2.bin_OsXEegL1rO.png" },
-            { name: "Ice Queen's Tiara", price: 1, qty: "1", chance: 3, icon: "68b80bba22cb6_Tiara.jpg" },
-        ]
-    },
-];
-
-const IMG_BASE = "https://i.ibb.co/";
-
-function fmtPrice(p) {
-    if (p >= 1000) return (p / 1000).toFixed(p % 1000 === 0 ? 0 : 1) + " ккк";
-    return p + " кк";
-}
-
-function chanceClass(c) {
-    if (c >= 50) return "chance-high";
-    if (c >= 15) return "chance-mid";
-    return "chance-low";
-}
-
-function avgQty(s) {
-    if (!s.includes("-")) return parseFloat(s);
-    const [a, b] = s.split("-").map(Number);
-    return (a + b) / 2;
-}
-
-function calcGroupEV(g) {
-    const groupChance = parseFloat(g.chance) / 100 || 1;
-    let ev = 0;
-    for (const it of g.items) {
-        const itemChance = it.chance / 100;
-        ev += it.price * avgQty(it.qty) * itemChance * groupChance;
-    }
-    return ev;
-}
-
-function render() {
-    const container = document.getElementById("groups");
-    let totalEV = 0;
-    let html = "";
-
-    for (let gi = 0; gi < DATA.length; gi++) {
-        const g = DATA[gi];
-        const ev = calcGroupEV(g);
-        totalEV += ev;
-
-        html += `<div class="group-panel" data-gi="${gi}">`;
-        html += `<div class="group-header" onclick="toggleGroup(${gi})">`;
-        html += `<h2>${g.group} <span class="group-arrow">&#9660;</span></h2>`;
-        html += `<span class="group-chance">${g.chance ? 'Шанс группы: ' + g.chance : ''}</span>`;
-        html += `</div>`;
-        html += `<div class="group-body"><div class="table-scroll"><table>`;
-        html += `<tr><th style="width:40px"></th><th>Предмет</th><th>Цена</th><th style="text-align:center">Кол-во</th><th style="text-align:right">Шанс</th></tr>`;
-
-        for (const it of g.items) {
-            const iconSrc = it.icon ? it.icon : "";
-            const iconHtml = iconSrc
-                ? `<img class="item-icon" src="img/${iconSrc}" alt="" onerror="this.style.display='none'">`
-                : `<span style="display:inline-block;width:32px;height:32px;"></span>`;
-            html += `<tr>`;
-            html += `<td>${iconHtml}</td>`;
-            html += `<td class="item-name">${it.name}</td>`;
-            html += `<td class="item-price">${fmtPrice(it.price)}</td>`;
-            html += `<td class="col-qty">${it.qty}</td>`;
-            html += `<td class="col-chance ${chanceClass(it.chance)}">${it.chance}%</td>`;
-            html += `</tr>`;
-        }
-
-        html += `</table></div>`;
-        html += `<div class="ev-bar"><span class="label">Ожидаемая ценность группы (EV)</span><span class="value">${fmtPrice(Math.round(ev))}</span></div>`;
-        html += `</div></div>`;
-    }
-
-    container.innerHTML = html;
-
-    document.getElementById("summaryBar").innerHTML =
-        `<div class="summary-chip">Групп: <strong>${DATA.length}</strong></div>` +
-        `<div class="summary-chip">Предметов: <strong>${DATA.reduce((s, g) => s + g.items.length, 0)}</strong></div>` +
-        `<div class="summary-chip">Общий EV: <strong>${fmtPrice(Math.round(totalEV))}</strong></div>`;
-}
-
-function toggleGroup(gi) {
-    const panel = document.querySelector(`.group-panel[data-gi="${gi}"]`);
-    panel.classList.toggle("collapsed");
-}
-
-render();
-</script>
 </body>
 </html>
